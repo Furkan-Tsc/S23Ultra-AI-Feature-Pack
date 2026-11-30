@@ -1,0 +1,6 @@
+id=s23u_audio_eraser
+name=S23 Ultra Real-Time Audio Eraser (One UI 8.5)
+version=v1.2
+versionCode=120
+author=Furkan-Tsc
+description=Enables Real-Time Audio Eraser (Voice Booster) in apps via S26U One UI 8.5 audio stack while preserving Gallery Audio Eraser / My FanCam (Knox 0x0 systemless).

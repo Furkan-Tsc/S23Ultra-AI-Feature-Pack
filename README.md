@@ -5,7 +5,7 @@
 ![Knox](https://img.shields.io/badge/Knox-0x0%20Preserved-success)
 ![Root](https://img.shields.io/badge/Root-Soft%20Root%20%2F%20KernelSU-orange)
 
-Enable One UI 9 & Galaxy AI features on the **Samsung Galaxy S23 Ultra (`SM-S918B`, One UI 8.5 / Android 16)** without modifying `/system` (**Knox `0x0` preserved**): **Now Brief**, **Now Nudge**, **Now Bar**, **Notification Highlights**, **My FanCam** and **Audio Eraser**.
+Enable One UI 9 & Galaxy AI features on the **Samsung Galaxy S23 Ultra (`SM-S918B`, One UI 8.5 / Android 16)** without modifying `/system` (**Knox `0x0` preserved**): **Now Brief**, **Now Nudge**, **Now Bar**, **Notification Highlights**, **My FanCam**, **Audio Eraser** (Gallery / Studio) and **Real-Time Audio Eraser** (In-App / Voice Booster).
 
 ---
 
@@ -18,7 +18,8 @@ Enable One UI 9 & Galaxy AI features on the **Samsung Galaxy S23 Ultra (`SM-S918
 | **Notification Highlights** | `AI_VERSION=20263`, Bypass Samsung Offline Language Model | [NotiHighlightsAI](https://github.com/Furkan-Tsc/Samsung-NotiHighlights-AI), [NowBrief_NowNudge.md](docs/NowBrief_NowNudge.md) |
 | **Now Bar Fix (AOD / Lock Screen)** | Shared-UID Samsung-signed bridge via [GenUIBridge.py](tools/GenUIBridge.py) | [NowBarFix.md](docs/NowBarFix.md) |
 | **My FanCam (Auto Reframe)** | One UI 9 Video Editor (`vekjt` isolation) + [`g.c`](src/g.c) ABI shim + [`libsnap_tfl.c`](src/libsnap_tfl.c) SNAP→TFLite bridge | [MyFanCam_AudioEraser.md](docs/MyFanCam_AudioEraser.md) |
-| **Audio Eraser (v1.3.0)** | One UI 9 `libsbs.so` + `/data/sbs` TFLite/Sorione models + `AudioEraserFeatureParser` fallback | [MyFanCam_AudioEraser.md](docs/MyFanCam_AudioEraser.md) |
+| **Audio Eraser — Gallery / Studio (v1.3.0)** | One UI 9 `libsbs.so` + `/data/sbs` TFLite/Sorione models + `AudioEraserFeatureParser` fallback | [MyFanCam_AudioEraser.md](docs/MyFanCam_AudioEraser.md) |
+| **Real-Time Audio Eraser (In-App / Voice Booster)** | Patched S26U `audioserver` + audio stack KSU module (`v1.2` unified `tmpfs`) | [RealTime_AudioEraser.md](docs/RealTime_AudioEraser.md) |
 
 ---
 
@@ -35,12 +36,14 @@ Enable One UI 9 & Galaxy AI features on the **Samsung Galaxy S23 Ultra (`SM-S918
 
 1. **Now Brief, Now Nudge & Notification Highlights:**
    Follow [docs/NowBrief_NowNudge.md](docs/NowBrief_NowNudge.md), then apply [docs/NowBarFix.md](docs/NowBarFix.md) using [tools/GenUIBridge.py](tools/GenUIBridge.py) so cards appear on the lock-screen Now Bar / AOD.
-2. **My FanCam & Audio Eraser (One UI 9 Port):**
+2. **My FanCam & Gallery Audio Eraser (One UI 9 Port):**
    Download latest **`S23U_MyFanCam_AudioEraser.zip`** from **[Releases](https://github.com/Furkan-Tsc/S23Ultra-AI-Feature-Pack/releases)** and follow [docs/MyFanCam_AudioEraser.md](docs/MyFanCam_AudioEraser.md):
    - **Termux:** Extract to `/sdcard/Download/S23U_MyFanCam_AudioEraser` and run:
      ```sh
      su -mm -c "sh /sdcard/Download/S23U_MyFanCam_AudioEraser/install_on_device.sh"
      ```
+3. **Real-Time Audio Eraser (In-App / Voice Booster — KernelSU Module):**
+   Works standalone or alongside **My FanCam & Gallery Audio Eraser**: download **`S23U_RealTime_AudioEraser_KSU_v1.2.zip`** from **[Releases](https://github.com/Furkan-Tsc/S23Ultra-AI-Feature-Pack/releases)**, flash it via **KernelSU Manager → Modules → Install**, and **Reboot** (see [docs/RealTime_AudioEraser.md](docs/RealTime_AudioEraser.md)).
 
 ---
 
@@ -72,7 +75,10 @@ S23Ultra-AI-Feature-Pack/
 ├── docs/
 │   ├── NowBrief_NowNudge.md              # Now Brief, Now Nudge & Notification Highlights guide
 │   ├── NowBarFix.md                       # AOD / Lock Screen Now Bar permission fix
-│   └── MyFanCam_AudioEraser.md            # One UI 9 My FanCam & Audio Eraser guide
+│   ├── MyFanCam_AudioEraser.md            # One UI 9 My FanCam & Gallery Audio Eraser guide
+│   └── RealTime_AudioEraser.md            # KernelSU v1.2 In-App Real-Time Audio Eraser guide
+├── modules/
+│   └── s23u_audio_eraser/                 # Real-Time Audio Eraser KSU module metadata & boot scripts
 ├── scripts/
 │   ├── install_on_device.sh               # On-device / Termux installer
 │   └── uninstall_on_device.sh             # On-device / Termux uninstaller

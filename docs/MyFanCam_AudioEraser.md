@@ -5,6 +5,10 @@ This guide enables Samsung One UI 9's **My FanCam** (`AutoReframe` / `SUPPORT_VI
 > [!NOTE]
 > The installer preserves your existing **Now Brief / Now Nudge** modifications in `/system/etc/floating_feature.xml` (`/data/local/tmp/ff_s23.xml` or `/data/adb/ff_s23.xml`) and only merges the required tags cleanly.
 
+> [!IMPORTANT]
+> - Keep **CorePatch (4.9)** active across reboots and disable Galaxy Store auto-updates for **Gallery** and **Samsung Studio (`com.sec.android.app.vepreload`)** so the paired `com.samsung.vekjt` (`7.5.01.27`) APK does not revert to stock `7.4.10.12` (which would cause a `JNI_ERR` crash against the patched One UI 9 `libveframework`).
+> - If you also want **Real-Time Audio Eraser (In-App / Voice Booster)** alongside Gallery Audio Eraser, flash **`S23U_RealTime_AudioEraser_KSU_v1.2.zip` (`v1.2+`)** after installing this package — see [RealTime_AudioEraser.md](RealTime_AudioEraser.md).
+
 ---
 
 ## Requirements
