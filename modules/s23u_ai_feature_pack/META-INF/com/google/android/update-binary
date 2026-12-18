@@ -1,0 +1,5 @@
+#!/sbin/sh
+umask 022
+ui_print() { echo "ui_print $1"; echo "ui_print"; }
+ui_print "- Please flash via KernelSU Manager."
+exit 0

@@ -28,11 +28,19 @@ Enable One UI 9 & Galaxy AI features on the **Samsung Galaxy S23 Ultra (`SM-S918
 - **Soft Root** (Using *Root My Galaxy*) or **KernelSU / Magisk**
 - **LSPosed / Vector** (with ZygiskNext)
 - **CorePatch (4.9)** module enabled (signature verification and version downgrade patches enabled)
-- **Termux**
+- **Termux** *(only for Soft Root; KernelSU users can use the All-in-One ZIP below)*
 
 ---
 
 ## Quick Start
+
+### Option A: All-in-One KernelSU Module *(Recommended for KernelSU / Magisk)*
+
+Flash a single ZIP to enable Now Brief, Now Nudge, Notification Highlights flags, My FanCam, Gallery / Studio Audio Eraser (with the Save-as-Copy fix), and Real-Time Audio Eraser (Voice Booster) over one read-only `tmpfs` overlay:
+
+1. Download `S23U_AI_Feature_Pack_KSU_v2.0.zip` from [Releases](https://github.com/Furkan-Tsc/S23Ultra-AI-Feature-Pack/releases), flash it in KernelSU Manager → Modules → Install, and reboot. See [docs/AllInOne_KSU.md](docs/AllInOne_KSU.md) for optional companion APKs and `/data/adb/s23u_aio.conf` toggles.
+
+### Option B: Modular / Soft Root Guides
 
 1. **Now Brief, Now Nudge & Notification Highlights:**
    Follow [docs/NowBrief_NowNudge.md](docs/NowBrief_NowNudge.md), then apply [docs/NowBarFix.md](docs/NowBarFix.md) using [tools/GenUIBridge.py](tools/GenUIBridge.py) so cards appear on the lock-screen Now Bar / AOD.
@@ -73,16 +81,19 @@ Because `/system` stays completely untouched (every modification runs over `moun
 S23Ultra-AI-Feature-Pack/
 ├── README.md                              # Overview, feature matrix & quick start
 ├── docs/
+│   ├── AllInOne_KSU.md                   # All-in-One KernelSU module (v2.0) guide
 │   ├── NowBrief_NowNudge.md              # Now Brief, Now Nudge & Notification Highlights guide
 │   ├── NowBarFix.md                       # AOD / Lock Screen Now Bar permission fix
 │   ├── MyFanCam_AudioEraser.md            # One UI 9 My FanCam & Gallery Audio Eraser guide
 │   └── RealTime_AudioEraser.md            # KernelSU v1.2 In-App Real-Time Audio Eraser guide
 ├── modules/
-│   └── s23u_audio_eraser/                 # Real-Time Audio Eraser KSU module metadata & boot scripts
+│   ├── s23u_ai_feature_pack/              # Unified All-in-One KernelSU module (v2.0)
+│   └── s23u_audio_eraser/                 # Legacy standalone Real-Time Audio Eraser KSU module
 ├── scripts/
 │   ├── install_on_device.sh               # On-device / Termux installer
 │   └── uninstall_on_device.sh             # On-device / Termux uninstaller
 ├── tools/
+│   ├── build_aio_ksu_module.ps1           # All-in-One KSU ZIP packager (full & lite)
 │   └── GenUIBridge.py                     # AODService / SystemUI shared-UID bridge builder
 └── src/
     ├── g.c                                # Android 17 -> 16 libgui.so BufferQueue ABI bridge
