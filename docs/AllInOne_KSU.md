@@ -12,8 +12,8 @@ This KernelSU / Magisk module bundles the `S23Ultra-AI-Feature-Pack` features in
 
 > [!IMPORTANT]
 > **Soft Root vs. KernelSU/Magisk:**
-> - KernelSU / Magisk users: Flash `S23U_AI_Feature_Pack_KSU_v2.0.zip` once and reboot. All mounts and flags load from one module and survive reboots.
-> - Soft Root users (no persistent KSU `post-fs-data`): Keep using the Termux guides ([NowBrief_NowNudge.md](NowBrief_NowNudge.md) + [MyFanCam_AudioEraser.md](MyFanCam_AudioEraser.md)), since Soft Root drops boot mounts on reboot.
+> - KernelSU / Magisk users: Flash `S23U_AI_Feature_Pack_KSU_v2.0.zip` once and reboot normally. All mounts and flags load from one module and survive full reboots.
+> - Soft Root users (Root My Galaxy): You can also flash `S23U_AI_Feature_Pack_KSU_v2.0.zip` in KernelSU Manager and apply it with a soft reboot (userspace / `zygote` restart). A full hardware reboot clears soft root, so after a cold reboot you need to re-root and run a soft reboot again.
 
 ---
 
@@ -26,16 +26,15 @@ This KernelSU / Magisk module bundles the `S23Ultra-AI-Feature-Pack` features in
 
 ## Installation Steps
 
-1. Optional companion APKs for Now Brief, Now Bar, and Notification Highlights:
-   Place any downloaded companion APKs into `/sdcard/Download/S23U_AI_Pack_APKs/` on your phone so the module installs them on first boot:
+1. Optional companion APKs for Now Brief and Now Bar:
+   Place any companion APKs you want into `/sdcard/Download/S23U_AI_Pack_APKs/` on your phone so the module installs them on first boot:
    - `Samsung Smart Suggestions 7.3.30.9` (from APKMirror)
-   - `AlwaysOnDisplay 8.9.66.1` (from APKMirror, for Now Bar)
    - `GenUIBridge.apk` (generated via [tools/GenUIBridge.py](../tools/GenUIBridge.py))
-   - `NotiHighlightsAI.apk` ([Samsung-NotiHighlights-AI](https://github.com/Furkan-Tsc/Samsung-NotiHighlights-AI); enable its Xposed scope in Vector/LSPosed)
+   - `AlwaysOnDisplay 8.9.66.1` (from APKMirror; optional, only needed if lock-screen Now Bar cards do not appear on your current AOD version)
 2. Download `S23U_AI_Feature_Pack_KSU_v2.0.zip` from Releases.
 3. Open KernelSU Manager -> Modules -> Install and select the ZIP.
    - Conflicting legacy standalone modules (`s23u_audio_eraser`, `floating_feature`) are disabled automatically during install.
-4. Reboot.
+4. Reboot normally on persistent KernelSU / Magisk, or run a soft reboot on Soft Root.
 5. Tap Action on the module card in KernelSU Manager anytime to check active mounts, `floating_feature.xml` flags, and installed APK versions.
 
 ---

@@ -28,17 +28,17 @@ Enable One UI 9 & Galaxy AI features on the **Samsung Galaxy S23 Ultra (`SM-S918
 - **Soft Root** (Using *Root My Galaxy*) or **KernelSU / Magisk**
 - **LSPosed / Vector** (with ZygiskNext)
 - **CorePatch (4.9)** module enabled (signature verification and version downgrade patches enabled)
-- **Termux** *(only for Soft Root; KernelSU users can use the All-in-One ZIP below)*
+- **Termux** *(only needed for the modular scripts below; Soft Root users with KernelSU Manager can also use the All-in-One ZIP with a soft reboot)*
 
 ---
 
 ## Quick Start
 
-### Option A: All-in-One KernelSU Module *(Recommended for KernelSU / Magisk)*
+### Option A: All-in-One KernelSU Module *(KernelSU / Magisk & Soft Root)*
 
 Flash a single ZIP to enable Now Brief, Now Nudge, Notification Highlights flags, My FanCam, Gallery / Studio Audio Eraser (with the Save-as-Copy fix), and Real-Time Audio Eraser (Voice Booster) over one read-only `tmpfs` overlay:
 
-1. Download `S23U_AI_Feature_Pack_KSU_v2.0.zip` from [Releases](https://github.com/Furkan-Tsc/S23Ultra-AI-Feature-Pack/releases), flash it in KernelSU Manager → Modules → Install, and reboot. See [docs/AllInOne_KSU.md](docs/AllInOne_KSU.md) for optional companion APKs and `/data/adb/s23u_aio.conf` toggles.
+1. Download `S23U_AI_Feature_Pack_KSU_v2.0.zip` from [Releases](https://github.com/Furkan-Tsc/S23Ultra-AI-Feature-Pack/releases), flash it in KernelSU Manager → Modules → Install, and reboot (or soft reboot on Soft Root). See [docs/AllInOne_KSU.md](docs/AllInOne_KSU.md) for optional companion APKs and `/data/adb/s23u_aio.conf` toggles.
 
 ### Option B: Modular / Soft Root Guides
 
