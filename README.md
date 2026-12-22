@@ -20,6 +20,7 @@ Enable One UI 9 & Galaxy AI features on the **Samsung Galaxy S23 Ultra (`SM-S918
 | **My FanCam (Auto Reframe)** | One UI 9 Video Editor (`vekjt` isolation) + [`g.c`](src/g.c) ABI shim + [`libsnap_tfl.c`](src/libsnap_tfl.c) SNAP→TFLite bridge | [MyFanCam_AudioEraser.md](docs/MyFanCam_AudioEraser.md) |
 | **Audio Eraser — Gallery / Studio (v1.3.0)** | One UI 9 `libsbs.so` + `/data/sbs` TFLite/Sorione models + `AudioEraserFeatureParser` fallback | [MyFanCam_AudioEraser.md](docs/MyFanCam_AudioEraser.md) |
 | **Real-Time Audio Eraser (In-App / Voice Booster)** | Patched S26U `audioserver` + audio stack KSU module (`v1.2` unified `tmpfs`) | [RealTime_AudioEraser.md](docs/RealTime_AudioEraser.md) |
+| Photo Ambient (Time & Weather Wallpaper) | `floating_feature.xml` (`GENWEATHER`, `TIME_WEATHER_WALLPAPER=V4`) + `Samsung Vision Model` APK | [AllInOne_KSU.md](docs/AllInOne_KSU.md) |
 
 ---
 
@@ -36,7 +37,7 @@ Enable One UI 9 & Galaxy AI features on the **Samsung Galaxy S23 Ultra (`SM-S918
 
 ### Option A: All-in-One KernelSU Module *(KernelSU / Magisk & Soft Root)*
 
-Flash a single ZIP to enable Now Brief, Now Nudge, Notification Highlights flags, My FanCam, Gallery / Studio Audio Eraser (with the Save-as-Copy fix), and Real-Time Audio Eraser (Voice Booster) over one read-only `tmpfs` overlay:
+Flash a single ZIP to enable Now Brief, Now Nudge, Notification Highlights flags, My FanCam, Gallery / Studio Audio Eraser (with the Save-as-Copy fix), Real-Time Audio Eraser (Voice Booster), and Photo Ambient (Time & Weather Wallpaper) over one read-only `tmpfs` overlay:
 
 1. Download `S23U_AI_Feature_Pack_KSU_v2.0.zip` from [Releases](https://github.com/Furkan-Tsc/S23Ultra-AI-Feature-Pack/releases), flash it in KernelSU Manager → Modules → Install, and reboot (or soft reboot on Soft Root). See [docs/AllInOne_KSU.md](docs/AllInOne_KSU.md) for optional companion APKs and `/data/adb/s23u_aio.conf` toggles.
 

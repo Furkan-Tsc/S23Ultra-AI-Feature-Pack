@@ -6,9 +6,10 @@ This KernelSU / Magisk module bundles the `S23Ultra-AI-Feature-Pack` features in
 
 | Feature Group | Included Files & Boot Behavior |
 | :--- | :--- |
-| **Now Brief & Now Nudge & Notification Highlights** | Dynamically merges `AI_VERSION=20263`, `NOW_BRIEF`, `NOW_NUDGE_VERSION=2`, and `LLM_VERSION=1.70` onto your device's stock `/system/etc/floating_feature.xml` via read-only `tmpfs`, plus sets `settings put global` flags and enables hidden Smart Suggestions activities in `service.sh`. |
-| **My FanCam & Gallery/Studio Audio Eraser** | Installs `/data/adb/fancam/*` (including the patched `libveframework.videoeditor.samsung.so` with the `ExportInfo` Save-as-Copy crash fix), `/data/local/tmp/mca/*`, and `/data/sbs/*` models, mounts them over a shared `/system/lib64` overlay, merges `TARGET_TRACKING` / `MEDIA_CONTEXT_ANALYZER` / `MULTISOURCE_SEPARATOR` flags, and installs bundled One UI 9 `Gallery` & `VideoEditor` APKs once. |
-| **Real-Time Audio Eraser (In-App / Voice Booster)** | Stages patched S26U `audioserver` on read-only `tmpfs` (`/dev/s23u_aio_bin`), adds the 6 audio libraries to the same `/system/lib64` overlay (`/dev/s23u_aio_lib64`), and appends `,dvfs_max_45_percent,voice_boost` to `SOUNDALIVE_VERSION`. |
+| Now Brief & Now Nudge & Notification Highlights | Dynamically merges `AI_VERSION=20263`, `NOW_BRIEF`, `NOW_NUDGE_VERSION=2`, and `LLM_VERSION=1.70` onto your device's stock `/system/etc/floating_feature.xml` via read-only `tmpfs`, plus sets `settings put global` flags and enables hidden Smart Suggestions activities in `service.sh`. |
+| My FanCam & Gallery/Studio Audio Eraser | Installs `/data/adb/fancam/*` (including the patched `libveframework.videoeditor.samsung.so` with the `ExportInfo` Save-as-Copy crash fix), `/data/local/tmp/mca/*`, and `/data/sbs/*` models, mounts them over a shared `/system/lib64` overlay, merges `TARGET_TRACKING` / `MEDIA_CONTEXT_ANALYZER` / `MULTISOURCE_SEPARATOR` flags, and installs bundled One UI 9 `Gallery` & `VideoEditor` APKs once. |
+| Real-Time Audio Eraser (In-App / Voice Booster) | Stages patched S26U `audioserver` on read-only `tmpfs` (`/dev/s23u_aio_bin`), adds the 6 audio libraries to the same `/system/lib64` overlay (`/dev/s23u_aio_lib64`), and appends `,dvfs_max_45_percent,voice_boost` to `SOUNDALIVE_VERSION`. |
+| Photo Ambient (Time & Weather Wallpaper) | Sets `SEC_FLOATING_FEATURE_GENAI_SUPPORT_TIME_WEATHER_WALLPAPER=V4` and appends `,GENWEATHER` to `SEC_FLOATING_FEATURE_LOCKSCREEN_CONFIG_WALLPAPER_STYLE` in `floating_feature.xml` so Weather wallpaper appears under Wallpaper & Style -> Create with AI. Requires `Samsung Vision Model` (`com.samsung.android.vision.model`). |
 
 > [!IMPORTANT]
 > **Soft Root vs. KernelSU/Magisk:**
@@ -31,6 +32,7 @@ This KernelSU / Magisk module bundles the `S23Ultra-AI-Feature-Pack` features in
    - `Samsung Smart Suggestions 7.3.30.9` (from APKMirror)
    - `GenUIBridge.apk` (generated via [tools/GenUIBridge.py](../tools/GenUIBridge.py))
    - `AlwaysOnDisplay 8.9.66.1` (from APKMirror; optional, only needed if lock-screen Now Bar cards do not appear on your current AOD version)
+   - `Samsung Vision Model` (`com.samsung.android.vision.model`, from APKMirror; required for Photo Ambient / Weather wallpaper if Galaxy Store does not download it, matching your installed `com.samsung.android.aicore` flavor such as `3.0.02.12`)
 2. Download `S23U_AI_Feature_Pack_KSU_v2.0.zip` from Releases.
 3. Open KernelSU Manager -> Modules -> Install and select the ZIP.
    - Conflicting legacy standalone modules (`s23u_audio_eraser`, `floating_feature`) are disabled automatically during install.
@@ -47,6 +49,7 @@ You can enable or disable individual feature groups without reflashing (`1` = on
 ENABLE_NOW_BRIEF=1
 ENABLE_FANCAM_AUDIO_ERASER=1
 ENABLE_REALTIME_AUDIO_ERASER=1
+ENABLE_PHOTO_AMBIENT=1
 INSTALL_BUNDLED_APKS=1
 INSTALL_COMPANION_APKS=1
 ```

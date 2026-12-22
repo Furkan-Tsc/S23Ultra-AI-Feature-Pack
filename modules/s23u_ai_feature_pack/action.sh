@@ -27,7 +27,9 @@ for key in \
     SEC_FLOATING_FEATURE_GENAI_CONFIG_LLM_VERSION \
     SEC_FLOATING_FEATURE_MMFW_SUPPORT_TARGET_TRACKING \
     SEC_FLOATING_FEATURE_AUDIO_CONFIG_MULTISOURCE_SEPARATOR \
-    SEC_FLOATING_FEATURE_AUDIO_CONFIG_SOUNDALIVE_VERSION; do
+    SEC_FLOATING_FEATURE_AUDIO_CONFIG_SOUNDALIVE_VERSION \
+    SEC_FLOATING_FEATURE_GENAI_SUPPORT_TIME_WEATHER_WALLPAPER \
+    SEC_FLOATING_FEATURE_LOCKSCREEN_CONFIG_WALLPAPER_STYLE; do
     line="$(grep -m1 "$key" /system/etc/floating_feature.xml 2>/dev/null | sed 's/^[[:space:]]*//')"
     [ -n "$line" ] && echo "  $line" || echo "  MISSING: $key"
 done
@@ -44,7 +46,8 @@ for pkg in \
     com.sec.android.gallery3d \
     com.sec.android.app.vepreload \
     com.samsung.android.smartsuggestions \
-    com.samsung.android.app.aodservice; do
+    com.samsung.android.app.aodservice \
+    com.samsung.android.vision.model; do
     ver="$(dumpsys package "$pkg" 2>/dev/null | grep -m1 'versionName=' | sed 's/^[[:space:]]*//')"
     if [ -n "$ver" ]; then
         echo "  $pkg -> $ver"

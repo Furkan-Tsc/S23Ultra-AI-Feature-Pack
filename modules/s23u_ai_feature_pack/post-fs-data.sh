@@ -5,6 +5,7 @@ export PATH="/system/bin:/system/xbin:/vendor/bin:/data/adb/ksu/bin"
 ENABLE_NOW_BRIEF=1
 ENABLE_FANCAM_AUDIO_ERASER=1
 ENABLE_REALTIME_AUDIO_ERASER=1
+ENABLE_PHOTO_AMBIENT=1
 [ -f /data/adb/s23u_aio.conf ] && . /data/adb/s23u_aio.conf
 
 [ -f "$MODDIR/payload/audio/bin/audioserver" ] && {
@@ -125,7 +126,7 @@ if [ "$ENABLE_REALTIME_AUDIO_ERASER" -eq 1 ] && [ -f "$MODDIR/payload/audio/bin/
 fi
 
 # 3. Dynamically merge device's stock floating_feature.xml onto read-only tmpfs (/dev/s23u_aio_etc)
-if [ "$ENABLE_NOW_BRIEF" -eq 1 ] || [ "$ENABLE_FANCAM_AUDIO_ERASER" -eq 1 ] || [ "$ENABLE_REALTIME_AUDIO_ERASER" -eq 1 ]; then
+if [ "$ENABLE_NOW_BRIEF" -eq 1 ] || [ "$ENABLE_FANCAM_AUDIO_ERASER" -eq 1 ] || [ "$ENABLE_REALTIME_AUDIO_ERASER" -eq 1 ] || [ "$ENABLE_PHOTO_AMBIENT" -eq 1 ]; then
     umount_all /system/etc/floating_feature.xml
     umount_all /dev/s23u_aio_etc
 
@@ -169,6 +170,13 @@ if [ "$ENABLE_NOW_BRIEF" -eq 1 ] || [ "$ENABLE_FANCAM_AUDIO_ERASER" -eq 1 ] || [
         if [ "$ENABLE_REALTIME_AUDIO_ERASER" -eq 1 ]; then
             if ! grep -E "<SEC_FLOATING_FEATURE_AUDIO_CONFIG_SOUNDALIVE_VERSION>.*voice_boost" "$FF_TMP" >/dev/null 2>&1; then
                 sed -i 's|</SEC_FLOATING_FEATURE_AUDIO_CONFIG_SOUNDALIVE_VERSION>|,dvfs_max_45_percent,voice_boost</SEC_FLOATING_FEATURE_AUDIO_CONFIG_SOUNDALIVE_VERSION>|' "$FF_TMP"
+            fi
+        fi
+
+        if [ "$ENABLE_PHOTO_AMBIENT" -eq 1 ]; then
+            sed -i 's|<SEC_FLOATING_FEATURE_GENAI_SUPPORT_TIME_WEATHER_WALLPAPER>[^<]*</SEC_FLOATING_FEATURE_GENAI_SUPPORT_TIME_WEATHER_WALLPAPER>|<SEC_FLOATING_FEATURE_GENAI_SUPPORT_TIME_WEATHER_WALLPAPER>V4</SEC_FLOATING_FEATURE_GENAI_SUPPORT_TIME_WEATHER_WALLPAPER>|g' "$FF_TMP"
+            if ! grep -E "<SEC_FLOATING_FEATURE_LOCKSCREEN_CONFIG_WALLPAPER_STYLE>.*GENWEATHER" "$FF_TMP" >/dev/null 2>&1; then
+                sed -i 's|</SEC_FLOATING_FEATURE_LOCKSCREEN_CONFIG_WALLPAPER_STYLE>|,GENWEATHER</SEC_FLOATING_FEATURE_LOCKSCREEN_CONFIG_WALLPAPER_STYLE>|' "$FF_TMP"
             fi
         fi
 
