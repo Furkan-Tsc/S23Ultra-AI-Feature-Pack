@@ -1,4 +1,4 @@
-# All-in-One KernelSU Module (`s23u_ai_feature_pack` v2.0)
+# All-in-One KernelSU Module (`s23u_ai_feature_pack` v2.1)
 
 This KernelSU / Magisk module bundles the `S23Ultra-AI-Feature-Pack` features into a single flashable ZIP without modifying `/system` (Knox `0x0` preserved).
 
@@ -13,8 +13,8 @@ This KernelSU / Magisk module bundles the `S23Ultra-AI-Feature-Pack` features in
 
 > [!IMPORTANT]
 > **Soft Root vs. KernelSU/Magisk:**
-> - KernelSU / Magisk users: Flash `S23U_AI_Feature_Pack_KSU_v2.0.zip` once and reboot normally. All mounts and flags load from one module and survive full reboots.
-> - Soft Root users (Root My Galaxy): You can also flash `S23U_AI_Feature_Pack_KSU_v2.0.zip` in KernelSU Manager and apply it with a soft reboot (userspace / `zygote` restart). A full hardware reboot clears soft root, so after a cold reboot you need to re-root and run a soft reboot again.
+> - KernelSU / Magisk users: Flash `S23U_AI_Feature_Pack_KSU_v2.1.zip` once and reboot normally. All mounts and flags load from one module and survive full reboots.
+> - Soft Root users (Root My Galaxy): You can also flash `S23U_AI_Feature_Pack_KSU_v2.1.zip` in KernelSU Manager and apply it with a soft reboot (userspace / `zygote` restart). A full hardware reboot clears soft root, so after a cold reboot you need to re-root and run a soft reboot again.
 
 ---
 
@@ -33,7 +33,7 @@ This KernelSU / Magisk module bundles the `S23Ultra-AI-Feature-Pack` features in
    - `GenUIBridge.apk` (generated via [tools/GenUIBridge.py](../tools/GenUIBridge.py))
    - `AlwaysOnDisplay 8.9.66.1` (from APKMirror; optional, only needed if lock-screen Now Bar cards do not appear on your current AOD version)
    - `Samsung Vision Model` (`com.samsung.android.vision.model`, from APKMirror; required for Photo Ambient / Weather wallpaper if Galaxy Store does not download it, matching your installed `com.samsung.android.aicore` flavor such as `3.0.02.12`)
-2. Download `S23U_AI_Feature_Pack_KSU_v2.0.zip` from Releases.
+2. Download `S23U_AI_Feature_Pack_KSU_v2.1.zip` from Releases.
 3. Open KernelSU Manager -> Modules -> Install and select the ZIP.
    - Conflicting legacy standalone modules (`s23u_audio_eraser`, `floating_feature`) are disabled automatically during install.
 4. Reboot normally on persistent KernelSU / Magisk, or run a soft reboot on Soft Root.

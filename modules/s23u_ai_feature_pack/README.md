@@ -1,4 +1,4 @@
-# s23u_ai_feature_pack (KernelSU All-in-One Module v2.0)
+# s23u_ai_feature_pack (KernelSU All-in-One Module v2.1)
 
 Combines all S23 Ultra One UI 9 / Galaxy AI features into a single KernelSU/Magisk module without touching `/system` (Knox `0x0` preserved):
 

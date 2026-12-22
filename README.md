@@ -39,7 +39,7 @@ Enable One UI 9 & Galaxy AI features on the **Samsung Galaxy S23 Ultra (`SM-S918
 
 Flash a single ZIP to enable Now Brief, Now Nudge, Notification Highlights flags, My FanCam, Gallery / Studio Audio Eraser (with the Save-as-Copy fix), Real-Time Audio Eraser (Voice Booster), and Photo Ambient (Time & Weather Wallpaper) over one read-only `tmpfs` overlay:
 
-1. Download `S23U_AI_Feature_Pack_KSU_v2.0.zip` from [Releases](https://github.com/Furkan-Tsc/S23Ultra-AI-Feature-Pack/releases), flash it in KernelSU Manager → Modules → Install, and reboot (or soft reboot on Soft Root). See [docs/AllInOne_KSU.md](docs/AllInOne_KSU.md) for optional companion APKs and `/data/adb/s23u_aio.conf` toggles.
+1. Download `S23U_AI_Feature_Pack_KSU_v2.1.zip` from [Releases](https://github.com/Furkan-Tsc/S23Ultra-AI-Feature-Pack/releases), flash it in KernelSU Manager → Modules → Install, and reboot (or soft reboot on Soft Root). See [docs/AllInOne_KSU.md](docs/AllInOne_KSU.md) for optional companion APKs and `/data/adb/s23u_aio.conf` toggles.
 
 ### Option B: Modular / Soft Root Guides
 

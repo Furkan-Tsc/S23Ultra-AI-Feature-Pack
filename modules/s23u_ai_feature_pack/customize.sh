@@ -1,5 +1,5 @@
 #!/system/bin/sh
-ui_print "- Installing S23 Ultra AI Feature Pack (All-in-One v2.0)..."
+ui_print "- Installing S23 Ultra AI Feature Pack (All-in-One v2.1)..."
 
 # 1. Preserve existing user feature toggles, or write defaults
 CONF="/data/adb/s23u_aio.conf"

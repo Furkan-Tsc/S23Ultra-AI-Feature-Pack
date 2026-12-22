@@ -11,9 +11,16 @@ $ReleasesDir = Join-Path $RepoRoot 'releases'
 $AudioModSrc = Join-Path $ReleasesDir 'module'
 $FanCamSrc = Join-Path $ReleasesDir 'S23U_MyFanCam_AudioEraser'
 
-$OutName = if ($NoBundledApks) { 'S23U_AI_Feature_Pack_KSU_Lite_v2.0.zip' } else { 'S23U_AI_Feature_Pack_KSU_v2.0.zip' }
+$ModPropPath = Join-Path $ModSrc 'module.prop'
+$ModVer = 'v2.1'
+if (Test-Path $ModPropPath) {
+    $verLine = Get-Content $ModPropPath | Where-Object { $_ -match '^version=(.+)$' } | Select-Object -First 1
+    if ($verLine -match '^version=(.+)$') { $ModVer = $Matches[1].Trim() }
+}
+
+$OutName = if ($NoBundledApks) { "S23U_AI_Feature_Pack_KSU_Lite_$ModVer.zip" } else { "S23U_AI_Feature_Pack_KSU_$ModVer.zip" }
 $OutZip = Join-Path $ReleasesDir $OutName
-$SumName = if ($NoBundledApks) { 'SHA256SUMS_AllInOne_KSU_Lite_v2.0.txt' } else { 'SHA256SUMS_AllInOne_KSU_v2.0.txt' }
+$SumName = if ($NoBundledApks) { "SHA256SUMS_AllInOne_KSU_Lite_$ModVer.txt" } else { "SHA256SUMS_AllInOne_KSU_$ModVer.txt" }
 $SumFile = Join-Path $ReleasesDir $SumName
 
 if (-not (Test-Path $ModSrc)) { throw "Missing module source dir: $ModSrc" }
