@@ -5,6 +5,7 @@ export PATH="/system/bin:/system/xbin:/vendor/bin:/apex/com.android.runtime/bin:
 ENABLE_NOW_BRIEF=1
 ENABLE_FANCAM_AUDIO_ERASER=1
 ENABLE_REALTIME_AUDIO_ERASER=1
+ENABLE_PHOTO_AMBIENT=1
 INSTALL_BUNDLED_APKS=1
 INSTALL_COMPANION_APKS=1
 [ -f /data/adb/s23u_aio.conf ] && . /data/adb/s23u_aio.conf
@@ -62,9 +63,44 @@ if [ "$ENABLE_NOW_BRIEF" -eq 1 ]; then
     fi
 fi
 
-# 2. Hash-tracked one-time APK installer helper
+# 2. Hash-tracked APK installer (reinstalls if a cold reboot reverted a /data/app update to stock)
 MARKER_FILE="$MODDIR/.installed_apks"
 touch "$MARKER_FILE" 2>/dev/null || true
+
+is_apk_still_active() {
+    APK_BASE="$(basename "$1" | tr 'A-Z' 'a-z')"
+    case "$APK_BASE" in
+        *gallery*15.9*)
+            pm path com.sec.android.gallery3d 2>/dev/null | grep -q '/data/app/' || return 1
+            dumpsys package com.sec.android.gallery3d 2>/dev/null | grep -m1 'versionName=' | grep -q '15\.9\.' || return 1
+            return 0
+            ;;
+        *videoeditor*oneui9*)
+            pm path com.sec.android.app.vepreload 2>/dev/null | grep -q '/data/app/' || return 1
+            dumpsys package com.sec.android.app.vepreload 2>/dev/null | grep -m1 'versionName=' | grep -q '7\.5\.' || return 1
+            return 0
+            ;;
+        *smartsuggestions*)
+            pm path com.samsung.android.smartsuggestions 2>/dev/null | grep -q '/data/app/' || return 1
+            return 0
+            ;;
+        *alwaysondisplay*|*aodservice*)
+            pm path com.samsung.android.app.aodservice 2>/dev/null | grep -q '/data/app/' || return 1
+            return 0
+            ;;
+        *genuibridge*)
+            pm path com.samsung.android.systemui.genuibridge 2>/dev/null | grep -q '/data/app/' || return 1
+            return 0
+            ;;
+        *vision*model*)
+            pm path com.samsung.android.vision.model 2>/dev/null | grep -q '/data/app/' || return 1
+            return 0
+            ;;
+        *)
+            return 0
+            ;;
+    esac
+}
 
 install_apk_if_needed() {
     APK_PATH="$1"
@@ -72,8 +108,12 @@ install_apk_if_needed() {
     APK_HASH="$(sha256sum "$APK_PATH" 2>/dev/null | awk '{print $1}')"
     [ -n "$APK_HASH" ] || return 0
     if grep -qx "$APK_HASH" "$MARKER_FILE" 2>/dev/null; then
-        echo "apk_skip(cached): $(basename "$APK_PATH")" >> "$LOG_FILE"
-        return 0
+        if is_apk_still_active "$APK_PATH"; then
+            echo "apk_skip(cached): $(basename "$APK_PATH")" >> "$LOG_FILE"
+            return 0
+        else
+            echo "apk_reinstall(reverted): $(basename "$APK_PATH")" >> "$LOG_FILE"
+        fi
     fi
 
     TMP_APK="/data/local/tmp/_aio_install.apk"
@@ -89,7 +129,7 @@ install_apk_if_needed() {
     rm -f "$TMP_APK"
 
     if printf '%s' "$OUT" | grep -q 'Success'; then
-        echo "$APK_HASH" >> "$MARKER_FILE"
+        grep -qx "$APK_HASH" "$MARKER_FILE" 2>/dev/null || echo "$APK_HASH" >> "$MARKER_FILE"
         echo "apk_ok: $(basename "$APK_PATH")" >> "$LOG_FILE"
     else
         echo "apk_fail: $(basename "$APK_PATH") -> $OUT" >> "$LOG_FILE"

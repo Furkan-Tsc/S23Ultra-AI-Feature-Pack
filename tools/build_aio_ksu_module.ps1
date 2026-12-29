@@ -12,7 +12,7 @@ $AudioModSrc = Join-Path $ReleasesDir 'module'
 $FanCamSrc = Join-Path $ReleasesDir 'S23U_MyFanCam_AudioEraser'
 
 $ModPropPath = Join-Path $ModSrc 'module.prop'
-$ModVer = 'v2.1'
+$ModVer = 'v2.2'
 if (Test-Path $ModPropPath) {
     $verLine = Get-Content $ModPropPath | Where-Object { $_ -match '^version=(.+)$' } | Select-Object -First 1
     if ($verLine -match '^version=(.+)$') { $ModVer = $Matches[1].Trim() }

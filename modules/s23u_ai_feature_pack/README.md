@@ -1,4 +1,4 @@
-# s23u_ai_feature_pack (KernelSU All-in-One Module v2.1)
+# s23u_ai_feature_pack (KernelSU All-in-One Module v2.2)
 
 Combines all S23 Ultra One UI 9 / Galaxy AI features into a single KernelSU/Magisk module without touching `/system` (Knox `0x0` preserved):
 
@@ -22,4 +22,4 @@ INSTALL_COMPANION_APKS=1
 
 ## Optional Companion APKs
 
-Place any extra companion APKs (`SmartSuggestions 7.3.30.9`, `GenUIBridge.apk`, `Samsung Vision Model` / `com.samsung.android.vision.model` for Photo Ambient, and optionally `AlwaysOnDisplay 8.9.66.1` if lock-screen Now Bar needs it) into `/sdcard/Download/S23U_AI_Pack_APKs/` before rebooting; `service.sh` installs each APK once (SHA-256 tracked).
+Place any extra companion APKs (`SmartSuggestions 7.3.30.9`, `GenUIBridge.apk`, `Samsung Vision Model` / `com.samsung.android.vision.model` for Photo Ambient, and optionally `AlwaysOnDisplay 8.9.66.1` if lock-screen Now Bar needs it) into `/sdcard/Download/S23U_AI_Pack_APKs/` before rebooting; `service.sh` tracks each APK by SHA-256 and checks active `/data/app` paths and versions (`15.9.x` for Gallery, `7.5.x` for VideoEditor), so it reinstalls them if a cold reboot on Soft Root reverted them to stock.
