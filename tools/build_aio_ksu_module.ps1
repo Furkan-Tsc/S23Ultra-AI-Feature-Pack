@@ -12,7 +12,7 @@ $AudioModSrc = Join-Path $ReleasesDir 'module'
 $FanCamSrc = Join-Path $ReleasesDir 'S23U_MyFanCam_AudioEraser'
 
 $ModPropPath = Join-Path $ModSrc 'module.prop'
-$ModVer = 'v2.2'
+$ModVer = 'v2.3'
 if (Test-Path $ModPropPath) {
     $verLine = Get-Content $ModPropPath | Where-Object { $_ -match '^version=(.+)$' } | Select-Object -First 1
     if ($verLine -match '^version=(.+)$') { $ModVer = $Matches[1].Trim() }
@@ -87,6 +87,10 @@ foreach ($lib in @('libveframework.videoeditor.samsung.so', 'libcontextanalyzer_
     Add-Entry -EntryPath "payload/fancam/$lib" -SourceFile (Join-Path $FanCamSrc "libs\bind\$lib")
 }
 
+# 3.5 VisualCloudCore C2PA V2 compatibility shim
+$c2paShim = Join-Path $ModSrc 'payload\c2pa\libC2paDps.camera.samsung.so'
+Add-Entry -EntryPath 'payload/c2pa/libC2paDps.camera.samsung.so' -SourceFile $c2paShim
+
 # 4. MCA + SNAP-to-TFLite runtime libs
 $mcaLibs = @(
     'c++.so',
@@ -152,9 +156,11 @@ try {
 
 $zipHash = (Get-FileHash -Path $OutZip -Algorithm SHA256).Hash.ToLowerInvariant()
 $veHash = (Get-FileHash -Path (Join-Path $FanCamSrc 'libs\bind\libveframework.videoeditor.samsung.so') -Algorithm SHA256).Hash.ToLowerInvariant()
+$c2paHash = (Get-FileHash -Path $c2paShim -Algorithm SHA256).Hash.ToLowerInvariant()
 $sumContent = @"
 $zipHash  $OutName
 $veHash  payload/fancam/libveframework.videoeditor.samsung.so
+$c2paHash  payload/c2pa/libC2paDps.camera.samsung.so
 "@ -replace "`r`n", "`n"
 [System.IO.File]::WriteAllText($SumFile, $sumContent, [System.Text.UTF8Encoding]::new($false))
 

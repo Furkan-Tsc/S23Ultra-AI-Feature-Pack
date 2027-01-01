@@ -1,5 +1,5 @@
 #!/system/bin/sh
-ui_print "- Installing S23 Ultra AI Feature Pack (All-in-One v2.2)..."
+ui_print "- Installing S23 Ultra AI Feature Pack (All-in-One v2.3)..."
 
 # 1. Preserve existing user feature toggles, or write defaults
 CONF="/data/adb/s23u_aio.conf"
@@ -57,6 +57,7 @@ if [ -d "$MODPATH/payload/sbs" ]; then
 fi
 
 # 4. Permissions for module binaries and scripts
+[ -d "$MODPATH/payload/c2pa" ] && set_perm_recursive "$MODPATH/payload/c2pa" 0 0 0755 0644 u:object_r:system_lib_file:s0
 [ -d "$MODPATH/payload/audio/lib64" ] && set_perm_recursive "$MODPATH/payload/audio/lib64" 0 0 0755 0644 u:object_r:system_lib_file:s0
 [ -f "$MODPATH/payload/audio/bin/audioserver" ] && set_perm "$MODPATH/payload/audio/bin/audioserver" 0 2000 0755 u:object_r:audioserver_exec:s0
 for sh_f in post-fs-data.sh service.sh action.sh uninstall.sh; do

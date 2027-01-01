@@ -39,6 +39,11 @@ echo "[4] Runtime Files (/data/local/tmp/mca & /data/sbs):"
 echo "  MCA libs : $(ls /data/local/tmp/mca/*.so 2>/dev/null | wc -l) files"
 echo "  SBS model: $(ls /data/sbs/ 2>/dev/null | wc -l) files"
 echo "  FanCam   : $(ls /data/adb/fancam/*.so 2>/dev/null | wc -l) bind libs"
+if [ -f /system/lib64/libC2paDps_stock.camera.samsung.so ]; then
+    echo "  C2PA shim: active"
+else
+    echo "  C2PA shim: inactive"
+fi
 
 echo ""
 echo "[5] Installed App Versions:"

@@ -14,6 +14,13 @@ ENABLE_PHOTO_AMBIENT=1
     chcon u:object_r:audioserver_exec:s0 "$MODDIR/payload/audio/bin/audioserver" 2>/dev/null || true
 }
 
+[ -d "$MODDIR/payload/c2pa" ] && {
+    chown -R 0:0 "$MODDIR/payload/c2pa"
+    chmod 0755 "$MODDIR/payload/c2pa"
+    chmod 0644 "$MODDIR/payload/c2pa"/*.so 2>/dev/null || true
+    chcon u:object_r:system_lib_file:s0 "$MODDIR/payload/c2pa" "$MODDIR/payload/c2pa"/*.so 2>/dev/null || true
+}
+
 [ -d "$MODDIR/payload/audio/lib64" ] && {
     chown -R 0:0 "$MODDIR/payload/audio/lib64"
     chmod 0755 "$MODDIR/payload/audio/lib64"
@@ -58,7 +65,12 @@ umount_all() {
 
 # 1. Unified /system/lib64 overlay on read-only tmpfs (/dev/s23u_aio_lib64)
 #    Survives KSU/ZygiskSU /data/adb unmounts and avoids stacking two overlays.
-if [ "$ENABLE_REALTIME_AUDIO_ERASER" -eq 1 ] || [ "$ENABLE_FANCAM_AUDIO_ERASER" -eq 1 ]; then
+if [ "$ENABLE_REALTIME_AUDIO_ERASER" -eq 1 ] || [ "$ENABLE_FANCAM_AUDIO_ERASER" -eq 1 ] || [ "$ENABLE_NOW_BRIEF" -eq 1 ]; then
+    if run_ns grep -qE " /system/lib64 overlay " /proc/mounts; then
+        if [ "$ENABLE_NOW_BRIEF" -eq 1 ] && [ ! -f /dev/s23u_aio_lib64/libC2paDps_stock.camera.samsung.so ]; then
+            umount_all /system/lib64
+        fi
+    fi
     if ! run_ns grep -qE " /system/lib64 overlay " /proc/mounts; then
         for f in libveframework.videoeditor.samsung.so libcontextanalyzer_jni.media.samsung.so; do
             umount_all "/system/lib64/$f"
@@ -66,12 +78,13 @@ if [ "$ENABLE_REALTIME_AUDIO_ERASER" -eq 1 ] || [ "$ENABLE_FANCAM_AUDIO_ERASER" 
 
         umount_all /dev/s23u_aio_lib64
         run_ns mkdir -p /dev/s23u_aio_lib64
-        run_ns mount -t tmpfs -o size=32M,mode=0755 tmpfs /dev/s23u_aio_lib64
+        run_ns mount -t tmpfs -o size=48M,mode=0755 tmpfs /dev/s23u_aio_lib64
 
         if run_ns sh -c '
             MOD="$1"
             RT="$2"
             FC="$3"
+            NB="$4"
             COPIED=0
             if [ "$RT" -eq 1 ] && [ -d "$MOD/payload/audio/lib64" ]; then
                 cp -f "$MOD"/payload/audio/lib64/*.so /dev/s23u_aio_lib64/ || exit 1
@@ -91,12 +104,20 @@ if [ "$ENABLE_REALTIME_AUDIO_ERASER" -eq 1 ] || [ "$ENABLE_FANCAM_AUDIO_ERASER" 
                     fi
                 done
             fi
+            if [ "$NB" -eq 1 ] && [ -f "$MOD/payload/c2pa/libC2paDps.camera.samsung.so" ] && [ -f /system/lib64/libC2paDps.camera.samsung.so ]; then
+                STOCK_SZ="$(wc -c < /system/lib64/libC2paDps.camera.samsung.so 2>/dev/null | tr -d " ")"
+                if [ -n "$STOCK_SZ" ] && [ "$STOCK_SZ" -gt 1048576 ]; then
+                    cp -f /system/lib64/libC2paDps.camera.samsung.so /dev/s23u_aio_lib64/libC2paDps_stock.camera.samsung.so || exit 1
+                    cp -f "$MOD/payload/c2pa/libC2paDps.camera.samsung.so" /dev/s23u_aio_lib64/libC2paDps.camera.samsung.so || exit 1
+                    COPIED=1
+                fi
+            fi
             [ "$COPIED" -eq 1 ] || exit 1
             chown 0:0 /dev/s23u_aio_lib64 /dev/s23u_aio_lib64/*.so &&
             chmod 0755 /dev/s23u_aio_lib64 &&
             chmod 0644 /dev/s23u_aio_lib64/*.so &&
             chcon u:object_r:system_lib_file:s0 /dev/s23u_aio_lib64 /dev/s23u_aio_lib64/*.so
-        ' sh "$MODDIR" "$ENABLE_REALTIME_AUDIO_ERASER" "$ENABLE_FANCAM_AUDIO_ERASER"; then
+        ' sh "$MODDIR" "$ENABLE_REALTIME_AUDIO_ERASER" "$ENABLE_FANCAM_AUDIO_ERASER" "$ENABLE_NOW_BRIEF"; then
             run_ns mount -o remount,ro /dev/s23u_aio_lib64
             run_ns mount -t overlay overlay -o "ro,lowerdir=/dev/s23u_aio_lib64:/system/lib64" /system/lib64
         else
