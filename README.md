@@ -17,6 +17,7 @@ Enable One UI 9 & Galaxy AI features on the **Samsung Galaxy S23 Ultra (`SM-S918
 | **Now Nudge** | `floating_feature.xml` (`NOW_NUDGE_VERSION=2`, `LLM_VERSION=1.70`) | [NowBrief_NowNudge.md](docs/NowBrief_NowNudge.md) |
 | **Notification Highlights** | `AI_VERSION=20263`, Bypass Samsung Offline Language Model | [NotiHighlightsAI](https://github.com/Furkan-Tsc/Samsung-NotiHighlights-AI), [NowBrief_NowNudge.md](docs/NowBrief_NowNudge.md) |
 | **Now Bar Fix (AOD / Lock Screen)** | Shared-UID Samsung-signed bridge via [GenUIBridge.py](tools/GenUIBridge.py) | [NowBarFix.md](docs/NowBarFix.md) |
+| **Now Brief Custom Cards Fix** | LSPosed module enabling Samsung SIS cloud path + hourly rain probability backfill on `SmartSuggestions 7.3.30.9` | [modules/customcard_sis_fix](modules/customcard_sis_fix/README.md) |
 | **My FanCam (Auto Reframe)** | One UI 9 Video Editor (`vekjt` isolation) + [`g.c`](src/g.c) ABI shim + [`libsnap_tfl.c`](src/libsnap_tfl.c) SNAP→TFLite bridge | [MyFanCam_AudioEraser.md](docs/MyFanCam_AudioEraser.md) |
 | **Audio Eraser — Gallery / Studio (v1.3.0)** | One UI 9 `libsbs.so` + `/data/sbs` TFLite/Sorione models + `AudioEraserFeatureParser` fallback | [MyFanCam_AudioEraser.md](docs/MyFanCam_AudioEraser.md) |
 | **Real-Time Audio Eraser (In-App / Voice Booster)** | Patched S26U `audioserver` + audio stack KSU module (`v1.2` unified `tmpfs`) | [RealTime_AudioEraser.md](docs/RealTime_AudioEraser.md) |
@@ -88,6 +89,7 @@ S23Ultra-AI-Feature-Pack/
 │   ├── MyFanCam_AudioEraser.md            # One UI 9 My FanCam & Gallery Audio Eraser guide
 │   └── RealTime_AudioEraser.md            # KernelSU v1.2 In-App Real-Time Audio Eraser guide
 ├── modules/
+│   ├── customcard_sis_fix/                # LSPosed fix for Now Brief Custom Cards (SIS + weather rain prob)
 │   ├── s23u_ai_feature_pack/              # Unified All-in-One KernelSU module (v2.0)
 │   └── s23u_audio_eraser/                 # Legacy standalone Real-Time Audio Eraser KSU module
 ├── scripts/
@@ -95,6 +97,7 @@ S23Ultra-AI-Feature-Pack/
 │   └── uninstall_on_device.sh             # On-device / Termux uninstaller
 ├── tools/
 │   ├── build_aio_ksu_module.ps1           # All-in-One KSU ZIP packager (full & lite)
+│   ├── build_customcard_sis_fix.ps1       # Custom Card SIS Fix LSPosed APK builder
 │   └── GenUIBridge.py                     # AODService / SystemUI shared-UID bridge builder
 └── src/
     ├── g.c                                # Android 17 -> 16 libgui.so BufferQueue ABI bridge

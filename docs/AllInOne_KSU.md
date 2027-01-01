@@ -33,6 +33,7 @@ This KernelSU / Magisk module bundles the `S23Ultra-AI-Feature-Pack` features in
    - `GenUIBridge.apk` (generated via [tools/GenUIBridge.py](../tools/GenUIBridge.py))
    - `AlwaysOnDisplay 8.9.66.1` (from APKMirror; optional, only needed if lock-screen Now Bar cards do not appear on your current AOD version)
    - `Samsung Vision Model` (`com.samsung.android.vision.model`, from APKMirror; required for Photo Ambient / Weather wallpaper if Galaxy Store does not download it, matching your installed `com.samsung.android.aicore` flavor such as `3.0.02.12`)
+   - For Now Brief Custom Cards on `SmartSuggestions 7.3.30.9`: update **Samsung IntelliVoice Services** (`com.samsung.android.intellivoiceservice`) to **`1.3.10.26` or newer** from Galaxy Store, and install the optional `S23U_CustomCard_SIS_Fix_v1.0.apk` LSPosed module scoped to `com.samsung.android.smartsuggestions` (see [modules/customcard_sis_fix/README.md](../modules/customcard_sis_fix/README.md)).
 2. Download `S23U_AI_Feature_Pack_KSU_v2.3.zip` from Releases.
 3. Open KernelSU Manager -> Modules -> Install and select the ZIP.
    - Conflicting legacy standalone modules (`s23u_audio_eraser`, `floating_feature`) are disabled automatically during install.

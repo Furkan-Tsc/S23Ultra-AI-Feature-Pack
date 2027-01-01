@@ -143,6 +143,10 @@ settings put secure noti_intelligence_summarize_content 1
 | **Now Nudge Feature** | `Rune.SUPPORT_NOW_NUDGE` | `SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_NOW_NUDGE_VERSION` > 0 | No Value (`""`) | **`2`** |
 | **Galaxy AI > Now Nudge Menu** | `NowNudgesGalaxyAIController` | `SEC_FLOATING_FEATURE_GENAI_CONFIG_LLM_VERSION` | No Value | **`1.70`** |
 
+#### Now Brief Custom Cards (`SmartSuggestions 7.3.30.9`)
+
+Custom Card creation is disabled from Samsung's SIS cloud in `SmartSuggestions 7.3.30.9`, and One UI 8.5 Weather (`1.7.25.64`) leaves hourly rain probability empty on the fallback path. Update `com.samsung.android.intellivoiceservice` to `1.3.10.26+` from Galaxy Store and install the LSPosed module in [modules/customcard_sis_fix](../modules/customcard_sis_fix/README.md) (`com.samsung.android.smartsuggestions` scope).
+
 #### That's it — enjoy the new features!
 
 <img width="720" height="1482" alt="Screenshot_20261030_231737_Personal data intelligence" src="https://github.com/user-attachments/assets/2cf83b55-a197-4a5e-8ddb-e954822797d9" />

@@ -1,0 +1,3 @@
+modules/**/*.sh linguist-vendored
+scripts/*.sh linguist-vendored
+modules/customcard_sis_fix/stubs/** linguist-vendored

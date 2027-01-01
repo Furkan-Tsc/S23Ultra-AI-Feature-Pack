@@ -2,6 +2,8 @@ releases/
 *.zip
 *.apk
 *.img
+*.jks
+*.keystore
 __pycache__/
 *.pyc
 .DS_Store
